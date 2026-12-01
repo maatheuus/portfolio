@@ -7,34 +7,27 @@ interface PageTransitionProps {
   children: React.ReactNode;
 }
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 const variants = {
   initial: {
     opacity: 0,
-    scale: 0.95,
-    rotateX: -15,
-    y: 20,
-    filter: 'blur(10px)',
+    y: 10,
   },
   animate: {
     opacity: 1,
-    scale: 1,
-    rotateX: 0,
     y: 0,
-    filter: 'blur(0px)',
     transition: {
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
+      duration: 0.32,
+      ease: EASE,
     },
   },
   exit: {
     opacity: 0,
-    scale: 0.95,
-    rotateX: 15,
-    y: -20,
-    filter: 'blur(10px)',
+    y: -8,
     transition: {
-      duration: 0.4,
-      ease: [0.22, 1, 0.36, 1],
+      duration: 0.2,
+      ease: EASE,
     },
   },
 };
@@ -49,10 +42,6 @@ export default function PageTransition({ children }: PageTransitionProps) {
       animate="animate"
       exit="exit"
       variants={variants}
-      style={{
-        perspective: '1000px',
-        transformStyle: 'preserve-3d',
-      }}
     >
       {children}
     </motion.div>

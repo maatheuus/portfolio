@@ -1,21 +1,19 @@
-import FeaturedProjectsServer from '@/src/components/UI/featuredProjects/FeaturedProjectsServer';
+import Layout from '@/src/components/Layout/Layout';
 import ContactGrid from '@/src/components/UI/contact/ContactGrid';
+import FeaturedProjectsServer from '@/src/components/UI/featuredProjects/FeaturedProjectsServer';
 import HomeClient from '@/src/components/UI/HomeClient';
 
 /**
  * Server component: fetches data and orchestrates the home page layout.
- * Client-only concerns (smooth scroll, language context) live in HomeClient.
+ * All top-level sections live inside a single <Layout> so vertical spacing
+ * (`space-y-12 md:space-y-16 lg:space-y-20`) applies consistently between them.
  */
 export default async function Page() {
   return (
-    <>
-      {/* Client shell: handles smooth scroll + hero/skills/contact content */}
+    <Layout>
       <HomeClient />
-      {/* Server-fetched featured projects injected between Skills and ContactGrid */}
       <FeaturedProjectsServer />
-      <section className="py-24 text-center">
-        <ContactGrid />
-      </section>
-    </>
+      <ContactGrid />
+    </Layout>
   );
 }
