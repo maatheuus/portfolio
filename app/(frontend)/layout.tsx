@@ -1,12 +1,14 @@
+import { LivePreviewListener } from '@/src/components/LivePreviewListener';
 import Loader from '@/src/components/UI/Loader';
 import Nav from '@/src/components/UI/Nav';
 import PageTransition from '@/src/components/UI/PageTransition';
 import { LanguageProvider } from '@/src/i18n/LanguageContext';
+import { getCmsBundle } from '@/src/lib/payload';
 import { Analytics } from '@vercel/analytics/next';
 import { AnimatePresence } from 'framer-motion';
 import type { Metadata } from 'next';
 import { ViewTransitions } from 'next-view-transitions';
-import './globals.css';
+import '@/app/globals.css';
 
 export const metadata: Metadata = {
   title: {
@@ -69,9 +71,12 @@ export const metadata: Metadata = {
     images: ['./icon.png'],
   },
   icons: {
-    icon: '/icon.png',
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon.png', type: 'image/png' },
+    ],
     apple: '/apple-touch-icon.png',
-    shortcut: '/favicon.ico',
+    shortcut: '/icon.svg',
   },
   robots: {
     index: true,
@@ -95,16 +100,19 @@ export const metadata: Metadata = {
   category: 'technology',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cms = await getCmsBundle();
+
   return (
     <ViewTransitions>
       <html lang="en" suppressHydrationWarning>
         <body className="bg-primary-black font-alice">
-          <LanguageProvider>
+          <LivePreviewListener />
+          <LanguageProvider cms={cms}>
             <Loader />
             <AnimatePresence mode="wait">
               <PageTransition>

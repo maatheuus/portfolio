@@ -9,27 +9,45 @@ import { useLanguage } from '@/src/i18n/LanguageContext';
 import { useLocalizedProjects } from '@/src/i18n/useLocalizedProjects';
 import ProjectsCarousel from '../ProjectsCarousel';
 import { ProjectBadge, type ProjectStatus } from './ProjectBadge';
+import type { LocalizedProject } from '@/src/lib/payload';
 
-const FeaturedProjects = () => {
-  const { t } = useLanguage();
-  const featuredProjects = useLocalizedProjects().filter((p) => p.featured);
+export interface LocalizedProjectsMap {
+  pt: LocalizedProject[];
+  en: LocalizedProject[];
+}
+
+interface FeaturedProjectsProps {
+  /**
+   * Pre-fetched featured projects from the server (Payload CMS or static fallback).
+   * When provided, the local `useLocalizedProjects` hook is bypassed.
+   */
+  initialProjects?: LocalizedProjectsMap;
+}
+
+const FeaturedProjects = ({ initialProjects }: FeaturedProjectsProps) => {
+  const { t, locale, home } = useLanguage();
+  // Use server-provided bilingual data when available; fall back to the client-side hook otherwise.
+  const hookProjects = useLocalizedProjects();
+  const featuredProjects = initialProjects
+    ? (initialProjects[locale] ?? initialProjects.pt)
+    : hookProjects.filter((p) => p.featured);
 
   return (
     <Layout>
       <div className="container mx-auto px-4">
         <HeadingTopText
-          title={t.featuredProjects.heading}
-          description={t.featuredProjects.description}
+          title={home.featuredProjectsHeading}
+          description={home.featuredProjectsDescription}
         />
 
         <div className="space-y-20">
           {featuredProjects.map((project) => (
             <motion.article
               key={project.title}
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-150px' }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="group"
             >
               <div className="relative mb-8 overflow-hidden rounded-lg">
