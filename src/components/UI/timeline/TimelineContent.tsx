@@ -117,8 +117,9 @@ export default function TimelineContent({ initialItems }: TimelineContentProps) 
                   strokeOpacity="0.6"
                   strokeWidth="1.5"
                   strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
+                  strokeDasharray={32}
+                  initial={{ strokeDashoffset: 32 }}
+                  whileInView={{ strokeDashoffset: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.45, delay: 0.12, ease: EASE }}
                 />
@@ -149,8 +150,9 @@ export default function TimelineContent({ initialItems }: TimelineContentProps) 
                   strokeOpacity="0.65"
                   strokeWidth="1.5"
                   strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
+                  strokeDasharray={50}
+                  initial={{ strokeDashoffset: 50 }}
+                  whileInView={{ strokeDashoffset: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.45, delay: 0.12, ease: EASE }}
                 />
@@ -199,8 +201,9 @@ export default function TimelineContent({ initialItems }: TimelineContentProps) 
                     r="12"
                     stroke="#FFBA08"
                     strokeWidth="1.75"
-                    initial={{ pathLength: 0, rotate: -90 }}
-                    whileInView={{ pathLength: 1, rotate: -90 }}
+                    strokeDasharray={76}
+                    initial={{ strokeDashoffset: 76, rotate: -90 }}
+                    whileInView={{ strokeDashoffset: 0, rotate: -90 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.55, ease: EASE }}
                     style={{ originX: '16px', originY: '16px' }}
