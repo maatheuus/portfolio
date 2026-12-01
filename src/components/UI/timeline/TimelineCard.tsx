@@ -2,9 +2,9 @@ import { GraduationCapIcon, SuitcaseIcon } from '@phosphor-icons/react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import React, { useRef } from 'react';
 import Text from '../../Layout/Text';
-import type { timelineData } from './utils';
+import type { LocalizedExperience } from '@/src/lib/payload';
 
-const TimelineCard = ({ item }: { item: (typeof timelineData)[0] }) => {
+const TimelineCard = ({ item }: { item: LocalizedExperience }) => {
   const ref = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);

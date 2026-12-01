@@ -10,8 +10,8 @@ import 'yet-another-react-lightbox/styles.css';
 import ProjectFilters, { type CategoryOption } from './projectsPage/ProjectFilters';
 
 export interface ImageProps {
-  src: StaticImageData;
-  thumbnail: StaticImageData;
+  src: StaticImageData | string;
+  thumbnail: StaticImageData | string;
   thumbnailWidth?: number;
   thumbnailHeight?: number;
   caption?: string;
@@ -36,12 +36,12 @@ export default function Gallery({ images, categories }: GalleryProps) {
       : images.filter((img) => img.category === selectedCategory);
 
   const slides = filteredImages.map((img) => ({
-    src: img.src.src,
+    src: typeof img.src === 'string' ? img.src : img.src.src,
     alt: img.caption || '',
   }));
 
   const photos = filteredImages.map((img) => ({
-    src: img.thumbnail.src,
+    src: typeof img.thumbnail === 'string' ? img.thumbnail : img.thumbnail.src,
     alt: img.caption || '',
     width: img.width,
     height: img.height,

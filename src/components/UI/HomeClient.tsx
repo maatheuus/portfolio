@@ -1,16 +1,19 @@
 'use client';
+
 import Heading from '@/src/components/Layout/Heading';
 import Layout from '@/src/components/Layout/Layout';
 import Text from '@/src/components/Layout/Text';
-import ContactGrid from '@/src/components/UI/contact/ContactGrid';
 import ContactLinks from '@/src/components/UI/ContactLinks';
-import FeaturedProjects from '@/src/components/UI/featuredProjects/FeaturedProjects';
 import Skills from '@/src/components/UI/Skills';
 import Tooltip from '@/src/helpers/Tooltip';
 import { useLanguage } from '@/src/i18n/LanguageContext';
 import useScrollPage from '@/src/util/scrollPage';
 
-export default function Page() {
+/**
+ * Client component: renders the hero section of the home page.
+ * Handles smooth scroll (Lenis), language-aware copy, and client-only interactions.
+ */
+export default function HomeClient() {
   useScrollPage();
   const { t } = useLanguage();
 
@@ -54,8 +57,6 @@ export default function Page() {
         </div>
       </div>
       <Skills />
-      <FeaturedProjects />
-      <ContactGrid />
     </Layout>
   );
 }

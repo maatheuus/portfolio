@@ -5,14 +5,25 @@ import ContactGrid from '@/src/components/UI/contact/ContactGrid';
 import ProjectCard from '@/src/components/UI/projectsPage/ProjectCard';
 import ProjectFilters from '@/src/components/UI/projectsPage/ProjectFilters';
 import { useLanguage } from '@/src/i18n/LanguageContext';
-import { useLocalizedProjects } from '@/src/i18n/useLocalizedProjects';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
 
-const Page = () => {
-  const { t } = useLanguage();
-  const allProjects = useLocalizedProjects();
+import type { LocalizedProjectsMap } from '../featuredProjects/FeaturedProjects';
+
+interface ProjectsViewProps {
+  /** Pre-fetched and localized projects from the server in both languages. */
+  projects: LocalizedProjectsMap;
+}
+
+/**
+ * Client component: handles category filtering and animated project list.
+ * Receives pre-fetched project data from the server page component.
+ */
+const ProjectsView = ({ projects }: ProjectsViewProps) => {
+  const { t, locale } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('All');
+
+  const activeProjects = projects[locale] || projects.pt;
 
   const categories = [
     { value: 'All', label: t.projectsPage.categoryAll },
@@ -23,9 +34,9 @@ const Page = () => {
   const filteredProjects = useMemo(
     () =>
       activeCategory === 'All'
-        ? allProjects
-        : allProjects.filter((p) => p.category === activeCategory),
-    [activeCategory, allProjects],
+        ? activeProjects
+        : activeProjects.filter((p) => p.category === activeCategory),
+    [activeCategory, activeProjects],
   );
 
   return (
@@ -50,7 +61,7 @@ const Page = () => {
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, index) => (
                 <ProjectCard
-                  key={project.title}
+                  key={project.slug}
                   project={project}
                   index={index}
                 />
@@ -66,4 +77,4 @@ const Page = () => {
   );
 };
 
-export default Page;
+export default ProjectsView;

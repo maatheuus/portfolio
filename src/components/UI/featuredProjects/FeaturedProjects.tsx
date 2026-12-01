@@ -9,10 +9,28 @@ import { useLanguage } from '@/src/i18n/LanguageContext';
 import { useLocalizedProjects } from '@/src/i18n/useLocalizedProjects';
 import ProjectsCarousel from '../ProjectsCarousel';
 import { ProjectBadge, type ProjectStatus } from './ProjectBadge';
+import type { LocalizedProject } from '@/src/lib/payload';
 
-const FeaturedProjects = () => {
-  const { t } = useLanguage();
-  const featuredProjects = useLocalizedProjects().filter((p) => p.featured);
+export interface LocalizedProjectsMap {
+  pt: LocalizedProject[];
+  en: LocalizedProject[];
+}
+
+interface FeaturedProjectsProps {
+  /**
+   * Pre-fetched featured projects from the server (Payload CMS or static fallback).
+   * When provided, the local `useLocalizedProjects` hook is bypassed.
+   */
+  initialProjects?: LocalizedProjectsMap;
+}
+
+const FeaturedProjects = ({ initialProjects }: FeaturedProjectsProps) => {
+  const { t, locale } = useLanguage();
+  // Use server-provided bilingual data when available; fall back to the client-side hook otherwise.
+  const hookProjects = useLocalizedProjects();
+  const featuredProjects = initialProjects
+    ? (initialProjects[locale] ?? initialProjects.pt)
+    : hookProjects.filter((p) => p.featured);
 
   return (
     <Layout>

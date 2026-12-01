@@ -11,6 +11,9 @@ import { useState } from 'react';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 
+/** Accepts both Next.js StaticImageData objects and plain URL strings from Payload CMS. */
+export type CarouselImage = StaticImageData | string;
+
 const variants = {
   enter: (direction: number) => ({
     x: direction > 0 ? 1000 : -1000,
@@ -37,7 +40,7 @@ const ProjectsCarousel = ({
   images,
   className,
 }: {
-  images: StaticImageData[];
+  images: CarouselImage[];
   className?: string;
 }) => {
   const [[page, direction], setPage] = useState([0, 0]);
@@ -51,8 +54,12 @@ const ProjectsCarousel = ({
 
   const isSingleImage = images.length === 1;
 
+  /** Resolves a CarouselImage to a plain URL string, supporting both StaticImageData and string. */
+  const getImageSrc = (img: CarouselImage): string =>
+    typeof img === 'string' ? img : img.src;
+
   const slides = images.map((img) => ({
-    src: img.src,
+    src: getImageSrc(img),
   }));
 
   const handleImageClick = () => {
@@ -67,7 +74,7 @@ const ProjectsCarousel = ({
         <AnimatePresence initial={false} custom={direction}>
           <motion.img
             key={page}
-            src={String(images[imageIndex].src)}
+            src={getImageSrc(images[imageIndex])}
             custom={direction}
             variants={variants}
             initial="enter"

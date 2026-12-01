@@ -6,8 +6,22 @@ import { useLanguage } from '@/src/i18n/LanguageContext';
 import { timelineTranslationsPt } from '@/src/i18n/timelineTranslations';
 import TimelineCard from './TimelineCard';
 import { timelineData } from './utils';
+import type { LocalizedExperience } from '@/src/lib/payload';
 
-export default function TimelineContent() {
+export interface LocalizedExperiencesMap {
+  pt: LocalizedExperience[];
+  en: LocalizedExperience[];
+}
+
+interface TimelineContentProps {
+  /**
+   * Pre-fetched experiences from the server (Payload CMS or static fallback)
+   * in both pt and en languages for instant client-side toggling.
+   */
+  initialItems?: LocalizedExperiencesMap;
+}
+
+export default function TimelineContent({ initialItems }: TimelineContentProps) {
   const timelineContentRef = useRef<HTMLDivElement>(null);
   const { locale } = useLanguage();
 
@@ -18,14 +32,19 @@ export default function TimelineContent() {
 
   const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
-  const items =
-    locale === 'en'
-      ? timelineData
+  // Use server-provided bilingual data when available; otherwise resolve locale from static data.
+  const items: LocalizedExperience[] = initialItems
+    ? (initialItems[locale] ?? initialItems.pt)
+    : (locale === 'en'
+      ? (timelineData as LocalizedExperience[])
       : timelineData.map((item, index) => ({
           ...item,
+          type: item.type as 'work' | 'education',
+          company: (item as { company?: string }).company,
+          institution: (item as { institution?: string }).institution,
           title: timelineTranslationsPt[index].title ?? item.title,
           description: timelineTranslationsPt[index].description,
-        }));
+        })));
 
   return (
     <div className="relative mt-16">

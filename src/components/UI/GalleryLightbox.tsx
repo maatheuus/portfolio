@@ -2,24 +2,15 @@
 
 import { motion } from 'framer-motion';
 import { Link } from 'next-view-transitions';
-import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import { useState } from 'react';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import Text from '../Layout/Text';
 import { useLanguage } from '@/src/i18n/LanguageContext';
+import type { ImageProps } from './Gallery';
 
-export interface ImageProps {
-  src: StaticImageData;
-  thumbnail: StaticImageData;
-  thumbnailWidth?: number;
-  thumbnailHeight?: number;
-  caption?: string;
-  category: string;
-  width: number;
-  height: number;
-}
+export type { ImageProps };
 
 interface GalleryLightboxProps {
   title?: string;
@@ -40,7 +31,7 @@ export default function GalleryLightbox({
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   const slides = images.map((img) => ({
-    src: img.src.src,
+    src: typeof img.src === 'string' ? img.src : img.src.src,
     alt: img.caption || '',
   }));
 
@@ -75,25 +66,28 @@ export default function GalleryLightbox({
         transition={{ duration: 0.5 }}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
       >
-        {images.map((img, index) => (
-          <motion.div
-            key={img.src.src}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="relative aspect-square cursor-pointer overflow-hidden rounded-lg"
-            onClick={() => {
-              setSelectedImageIndex(index);
-              setLightboxOpen(true);
-            }}
-          >
-            <Image
-              src={img.thumbnail.src}
-              alt={img.caption || ''}
-              fill
-              className="h-full w-full object-cover"
-            />
-          </motion.div>
-        ))}
+        {images.map((img, index) => {
+          const key = typeof img.src === 'string' ? img.src : img.src.src;
+          return (
+            <motion.div
+              key={key}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative aspect-square cursor-pointer overflow-hidden rounded-lg"
+              onClick={() => {
+                setSelectedImageIndex(index);
+                setLightboxOpen(true);
+              }}
+            >
+              <Image
+                src={img.thumbnail}
+                alt={img.caption || ''}
+                fill
+                className="h-full w-full object-cover"
+              />
+            </motion.div>
+          );
+        })}
       </motion.div>
 
       <Lightbox
