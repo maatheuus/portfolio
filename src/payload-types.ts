@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     projects: Project;
     experiences: Experience;
+    pages: Page;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -92,10 +94,14 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('pt' | 'en') | ('pt' | 'en')[];
   globals: {
-    'site-content': SiteContent;
+    home: Home;
+    about: About;
+    'site-settings': SiteSetting;
   };
   globalsSelect: {
-    'site-content': SiteContentSelect<false> | SiteContentSelect<true>;
+    home: HomeSelect<false> | HomeSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
   locale: 'pt' | 'en';
   widgets: {
@@ -269,6 +275,85 @@ export interface Experience {
   createdAt: string;
 }
 /**
+ * Crie novas páginas dinâmicas montando blocos (Hero, Texto Rico, Galeria, Botões e Contato).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Ex: "uses" ou "now" → acessível em /uses
+   */
+  slug: string;
+  status: 'published' | 'draft';
+  description?: string | null;
+  layout?:
+    | (
+        | {
+            heading: string;
+            subheading?: string | null;
+            showContactLinks?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            heading?: string | null;
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            heading?: string | null;
+            category?: ('All' | 'Nature' | 'Basketball' | 'Porto Alegre' | 'Project') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'imageGallery';
+          }
+        | {
+            heading: string;
+            description?: string | null;
+            buttons?:
+              | {
+                  label: string;
+                  url: string;
+                  style?: ('primary' | 'secondary') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            showHeading?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactGrid';
+          }
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -307,6 +392,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'experiences';
         value: number | Experience;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -477,6 +566,70 @@ export interface ExperiencesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  status?: T;
+  description?: T;
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              showContactLinks?: T;
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              heading?: T;
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        imageGallery?:
+          | T
+          | {
+              heading?: T;
+              category?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cta?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        contactGrid?:
+          | T
+          | {
+              showHeading?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -516,371 +669,245 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Textos e links fixos do site. Campo vazio usa o texto padrão do código.
+ * Conteúdo da página inicial: Hero, destaques com tooltip/link e Skills.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-content".
+ * via the `definition` "home".
  */
-export interface SiteContent {
+export interface Home {
   id: number;
-  links?: {
-    /**
-     * URL completa do LinkedIn
-     */
-    linkedin?: string | null;
-    /**
-     * Apenas o endereço, sem "mailto:"
-     */
-    email?: string | null;
-    /**
-     * URL do perfil, ex: https://github.com/usuario
-     */
-    github?: string | null;
-  };
-  nav?: {
-    home?: string | null;
-    about?: string | null;
-    works?: string | null;
-    projects?: string | null;
-    contact?: string | null;
-  };
-  languageToggle?: {
-    ariaLabel?: string | null;
-  };
-  contactLinks?: {
-    linkedin?: string | null;
-    email?: string | null;
-    github?: string | null;
-  };
-  home?: {
-    heading?: string | null;
-    subtext?: string | null;
-    besides?: string | null;
-    photographer?: {
-      prefix?: string | null;
-      label?: string | null;
-      tooltip?: string | null;
+  heroHeading: string;
+  heroSubtext?: string | null;
+  /**
+   * Ex: "But besides that:" / "Mas além disso:"
+   */
+  besidesIntro?: string | null;
+  /**
+   * Adicione, remova ou arraste para reordenar os itens exibidos abaixo do subtítulo.
+   */
+  highlights?:
+    | {
+        prefix?: string | null;
+        label: string;
+        suffix?: string | null;
+        tooltip?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  skillsHeading?: string | null;
+  skillsDescription?: string | null;
+  /**
+   * Arraste para reordenar categorias ou adicione novas tecnologias.
+   */
+  skillCategories?:
+    | {
+        title: string;
+        icon?: ('code' | 'mobile' | 'backend' | 'database' | 'cloud' | 'wrench' | 'palette' | 'terminal') | null;
+        skills?:
+          | {
+              name: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  featuredProjectsHeading?: string | null;
+  featuredProjectsDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Conteúdo da página Sobre Mim com editor Rich Text (negrito, links, listas) e galerias.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  title: string;
+  description?: string | null;
+  /**
+   * Use negrito (Cmd+B), itálico e links diretamente no editor.
+   */
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
     };
-    musician?: {
-      prefix?: string | null;
-      label?: string | null;
-      tooltip?: string | null;
-    };
-    cook?: {
-      prefix?: string | null;
-      label?: string | null;
-      suffix?: string | null;
-      tooltip?: string | null;
-    };
+    [k: string]: unknown;
+  } | null;
+  milestone?: {
+    label?: string | null;
+    tooltip?: string | null;
+    suffix?: string | null;
   };
-  about?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Texto em partes. Marque "Bold" para destacar em negrito. Mantenha os espaços.
-     */
-    para1?:
-      | {
-          text: string;
-          bold?: boolean | null;
-          id?: string | null;
-        }[]
-      | null;
-    para2?: string | null;
-    para3Tooltip?: string | null;
-    para3Label?: string | null;
-    para3Suffix?: string | null;
-    para4?: string | null;
-    galleryBasketball?: string | null;
-    galleryTrip?: string | null;
-    galleryPhotos?: string | null;
-    galleryPhotosMobile?: string | null;
-  };
-  contact?: {
-    title?: string | null;
-    description?: string | null;
-  };
-  gallery?: {
-    title?: string | null;
-    categoryAll?: string | null;
-    categories?: {
-      Basketball?: string | null;
-      Porto_Alegre?: string | null;
-      Nature?: string | null;
-    };
-  };
-  works?: {
-    heading?: string | null;
-    description?: string | null;
-  };
-  skills?: {
-    heading?: string | null;
-    description?: string | null;
-    categories?: {
-      Frontend?: string | null;
-      Mobile?: string | null;
-      Backend?: string | null;
-      Database_Tools?: string | null;
-    };
-  };
-  featuredProjects?: {
-    heading?: string | null;
-    description?: string | null;
-    challenge?: string | null;
-    solution?: string | null;
-    code?: string | null;
-    liveDemo?: string | null;
-    viewAll?: string | null;
-  };
-  projectBadge?: {
-    in_progress?: string | null;
-    outdated?: string | null;
-    completed?: string | null;
-  };
-  projectsPage?: {
-    heading?: string | null;
-    description?: string | null;
-    categoryAll?: string | null;
-  };
-  projectCard?: {
-    challenge?: string | null;
-    solution?: string | null;
-    keyFeatures?: string | null;
-    technologies?: string | null;
-    seeMore?: string | null;
-    code?: string | null;
-    liveDemo?: string | null;
-  };
-  projectDetail?: {
-    back?: string | null;
-    challenge?: string | null;
-    solution?: string | null;
-    keyFeatures?: string | null;
-    technologies?: string | null;
-    links?: string | null;
-    viewSource?: string | null;
-    visitLive?: string | null;
-  };
-  contactGrid?: {
-    heading?: string | null;
-    description?: string | null;
-    linkedinDesc?: string | null;
-    emailDesc?: string | null;
-    githubSeeCode?: string | null;
-    githubStatsSeparator?: string | null;
-    githubFollowers?: string | null;
-  };
-  loaderPhrases?: {
-    items?:
-      | {
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  galleryLightbox?: {
-    seeMore?: string | null;
-  };
+  breaksIntro?: string | null;
+  /**
+   * Adicione ou reordene as galerias exibidas no final da página About.
+   */
+  galleries?:
+    | {
+        title: string;
+        mobileTitle?: string | null;
+        category: 'Basketball' | 'Porto Alegre' | 'Nature';
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Links sociais dinâmicos, barra de navegação inferior e textos da seção de contato.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Adicione, remova ou arraste para reordenar seus links. Você pode escolher onde cada link aparece.
+   */
+  socialLinks?:
+    | {
+        platform: 'linkedin' | 'email' | 'github' | 'instagram' | 'twitter' | 'youtube' | 'whatsapp' | 'website';
+        label: string;
+        url: string;
+        cardTitle?: string | null;
+        description?: string | null;
+        showInHeader?: boolean | null;
+        showInContactGrid?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Usado no card interativo do GitHub com gráfico de contribuições e estatísticas.
+   */
+  githubUsername?: string | null;
+  /**
+   * Adicione links para novas páginas criadas na coleção Pages (ex: /uses, /now) ou reordene o menu.
+   */
+  navLinks?:
+    | {
+        label: string;
+        href: string;
+        icon?: ('home' | 'user' | 'suitcase' | 'desktop' | 'contact' | 'file' | 'sparkle' | 'camera') | null;
+        id?: string | null;
+      }[]
+    | null;
+  contactPageTitle?: string | null;
+  contactPageDescription?: string | null;
+  contactGridHeading?: string | null;
+  contactGridDescription?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-content_select".
+ * via the `definition` "home_select".
  */
-export interface SiteContentSelect<T extends boolean = true> {
-  links?:
+export interface HomeSelect<T extends boolean = true> {
+  heroHeading?: T;
+  heroSubtext?: T;
+  besidesIntro?: T;
+  highlights?:
     | T
     | {
-        linkedin?: T;
-        email?: T;
-        github?: T;
+        prefix?: T;
+        label?: T;
+        suffix?: T;
+        tooltip?: T;
+        url?: T;
+        id?: T;
       };
-  nav?:
-    | T
-    | {
-        home?: T;
-        about?: T;
-        works?: T;
-        projects?: T;
-        contact?: T;
-      };
-  languageToggle?:
-    | T
-    | {
-        ariaLabel?: T;
-      };
-  contactLinks?:
-    | T
-    | {
-        linkedin?: T;
-        email?: T;
-        github?: T;
-      };
-  home?:
-    | T
-    | {
-        heading?: T;
-        subtext?: T;
-        besides?: T;
-        photographer?:
-          | T
-          | {
-              prefix?: T;
-              label?: T;
-              tooltip?: T;
-            };
-        musician?:
-          | T
-          | {
-              prefix?: T;
-              label?: T;
-              tooltip?: T;
-            };
-        cook?:
-          | T
-          | {
-              prefix?: T;
-              label?: T;
-              suffix?: T;
-              tooltip?: T;
-            };
-      };
-  about?:
+  skillsHeading?: T;
+  skillsDescription?: T;
+  skillCategories?:
     | T
     | {
         title?: T;
-        description?: T;
-        para1?:
+        icon?: T;
+        skills?:
           | T
           | {
-              text?: T;
-              bold?: T;
+              name?: T;
               id?: T;
             };
-        para2?: T;
-        para3Tooltip?: T;
-        para3Label?: T;
-        para3Suffix?: T;
-        para4?: T;
-        galleryBasketball?: T;
-        galleryTrip?: T;
-        galleryPhotos?: T;
-        galleryPhotosMobile?: T;
+        id?: T;
       };
-  contact?:
+  featuredProjectsHeading?: T;
+  featuredProjectsDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  bio?: T;
+  milestone?:
+    | T
+    | {
+        label?: T;
+        tooltip?: T;
+        suffix?: T;
+      };
+  breaksIntro?: T;
+  galleries?:
     | T
     | {
         title?: T;
+        mobileTitle?: T;
+        category?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        label?: T;
+        url?: T;
+        cardTitle?: T;
         description?: T;
+        showInHeader?: T;
+        showInContactGrid?: T;
+        id?: T;
       };
-  gallery?:
+  githubUsername?: T;
+  navLinks?:
     | T
     | {
-        title?: T;
-        categoryAll?: T;
-        categories?:
-          | T
-          | {
-              Basketball?: T;
-              Porto_Alegre?: T;
-              Nature?: T;
-            };
+        label?: T;
+        href?: T;
+        icon?: T;
+        id?: T;
       };
-  works?:
-    | T
-    | {
-        heading?: T;
-        description?: T;
-      };
-  skills?:
-    | T
-    | {
-        heading?: T;
-        description?: T;
-        categories?:
-          | T
-          | {
-              Frontend?: T;
-              Mobile?: T;
-              Backend?: T;
-              Database_Tools?: T;
-            };
-      };
-  featuredProjects?:
-    | T
-    | {
-        heading?: T;
-        description?: T;
-        challenge?: T;
-        solution?: T;
-        code?: T;
-        liveDemo?: T;
-        viewAll?: T;
-      };
-  projectBadge?:
-    | T
-    | {
-        in_progress?: T;
-        outdated?: T;
-        completed?: T;
-      };
-  projectsPage?:
-    | T
-    | {
-        heading?: T;
-        description?: T;
-        categoryAll?: T;
-      };
-  projectCard?:
-    | T
-    | {
-        challenge?: T;
-        solution?: T;
-        keyFeatures?: T;
-        technologies?: T;
-        seeMore?: T;
-        code?: T;
-        liveDemo?: T;
-      };
-  projectDetail?:
-    | T
-    | {
-        back?: T;
-        challenge?: T;
-        solution?: T;
-        keyFeatures?: T;
-        technologies?: T;
-        links?: T;
-        viewSource?: T;
-        visitLive?: T;
-      };
-  contactGrid?:
-    | T
-    | {
-        heading?: T;
-        description?: T;
-        linkedinDesc?: T;
-        emailDesc?: T;
-        githubSeeCode?: T;
-        githubStatsSeparator?: T;
-        githubFollowers?: T;
-      };
-  loaderPhrases?:
-    | T
-    | {
-        items?:
-          | T
-          | {
-              text?: T;
-              id?: T;
-            };
-      };
-  galleryLightbox?:
-    | T
-    | {
-        seeMore?: T;
-      };
+  contactPageTitle?: T;
+  contactPageDescription?: T;
+  contactGridHeading?: T;
+  contactGridDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
