@@ -6,7 +6,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { AnimatePresence } from 'framer-motion';
 import type { Metadata } from 'next';
 import { ViewTransitions } from 'next-view-transitions';
-import './globals.css';
+import '@/app/globals.css';
 
 export const metadata: Metadata = {
   title: {
