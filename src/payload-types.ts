@@ -91,8 +91,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('pt' | 'en') | ('pt' | 'en')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-content': SiteContent;
+  };
+  globalsSelect: {
+    'site-content': SiteContentSelect<false> | SiteContentSelect<true>;
+  };
   locale: 'pt' | 'en';
   widgets: {
     collections: CollectionsWidget;
@@ -510,6 +514,376 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Textos e links fixos do site. Campo vazio usa o texto padrão do código.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-content".
+ */
+export interface SiteContent {
+  id: number;
+  links?: {
+    /**
+     * URL completa do LinkedIn
+     */
+    linkedin?: string | null;
+    /**
+     * Apenas o endereço, sem "mailto:"
+     */
+    email?: string | null;
+    /**
+     * URL do perfil, ex: https://github.com/usuario
+     */
+    github?: string | null;
+  };
+  nav?: {
+    home?: string | null;
+    about?: string | null;
+    works?: string | null;
+    projects?: string | null;
+    contact?: string | null;
+  };
+  languageToggle?: {
+    ariaLabel?: string | null;
+  };
+  contactLinks?: {
+    linkedin?: string | null;
+    email?: string | null;
+    github?: string | null;
+  };
+  home?: {
+    heading?: string | null;
+    subtext?: string | null;
+    besides?: string | null;
+    photographer?: {
+      prefix?: string | null;
+      label?: string | null;
+      tooltip?: string | null;
+    };
+    musician?: {
+      prefix?: string | null;
+      label?: string | null;
+      tooltip?: string | null;
+    };
+    cook?: {
+      prefix?: string | null;
+      label?: string | null;
+      suffix?: string | null;
+      tooltip?: string | null;
+    };
+  };
+  about?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Texto em partes. Marque "Bold" para destacar em negrito. Mantenha os espaços.
+     */
+    para1?:
+      | {
+          text: string;
+          bold?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    para2?: string | null;
+    para3Tooltip?: string | null;
+    para3Label?: string | null;
+    para3Suffix?: string | null;
+    para4?: string | null;
+    galleryBasketball?: string | null;
+    galleryTrip?: string | null;
+    galleryPhotos?: string | null;
+    galleryPhotosMobile?: string | null;
+  };
+  contact?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  gallery?: {
+    title?: string | null;
+    categoryAll?: string | null;
+    categories?: {
+      Basketball?: string | null;
+      Porto_Alegre?: string | null;
+      Nature?: string | null;
+    };
+  };
+  works?: {
+    heading?: string | null;
+    description?: string | null;
+  };
+  skills?: {
+    heading?: string | null;
+    description?: string | null;
+    categories?: {
+      Frontend?: string | null;
+      Mobile?: string | null;
+      Backend?: string | null;
+      Database_Tools?: string | null;
+    };
+  };
+  featuredProjects?: {
+    heading?: string | null;
+    description?: string | null;
+    challenge?: string | null;
+    solution?: string | null;
+    code?: string | null;
+    liveDemo?: string | null;
+    viewAll?: string | null;
+  };
+  projectBadge?: {
+    in_progress?: string | null;
+    outdated?: string | null;
+    completed?: string | null;
+  };
+  projectsPage?: {
+    heading?: string | null;
+    description?: string | null;
+    categoryAll?: string | null;
+  };
+  projectCard?: {
+    challenge?: string | null;
+    solution?: string | null;
+    keyFeatures?: string | null;
+    technologies?: string | null;
+    seeMore?: string | null;
+    code?: string | null;
+    liveDemo?: string | null;
+  };
+  projectDetail?: {
+    back?: string | null;
+    challenge?: string | null;
+    solution?: string | null;
+    keyFeatures?: string | null;
+    technologies?: string | null;
+    links?: string | null;
+    viewSource?: string | null;
+    visitLive?: string | null;
+  };
+  contactGrid?: {
+    heading?: string | null;
+    description?: string | null;
+    linkedinDesc?: string | null;
+    emailDesc?: string | null;
+    githubSeeCode?: string | null;
+    githubStatsSeparator?: string | null;
+    githubFollowers?: string | null;
+  };
+  loaderPhrases?: {
+    items?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  galleryLightbox?: {
+    seeMore?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-content_select".
+ */
+export interface SiteContentSelect<T extends boolean = true> {
+  links?:
+    | T
+    | {
+        linkedin?: T;
+        email?: T;
+        github?: T;
+      };
+  nav?:
+    | T
+    | {
+        home?: T;
+        about?: T;
+        works?: T;
+        projects?: T;
+        contact?: T;
+      };
+  languageToggle?:
+    | T
+    | {
+        ariaLabel?: T;
+      };
+  contactLinks?:
+    | T
+    | {
+        linkedin?: T;
+        email?: T;
+        github?: T;
+      };
+  home?:
+    | T
+    | {
+        heading?: T;
+        subtext?: T;
+        besides?: T;
+        photographer?:
+          | T
+          | {
+              prefix?: T;
+              label?: T;
+              tooltip?: T;
+            };
+        musician?:
+          | T
+          | {
+              prefix?: T;
+              label?: T;
+              tooltip?: T;
+            };
+        cook?:
+          | T
+          | {
+              prefix?: T;
+              label?: T;
+              suffix?: T;
+              tooltip?: T;
+            };
+      };
+  about?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        para1?:
+          | T
+          | {
+              text?: T;
+              bold?: T;
+              id?: T;
+            };
+        para2?: T;
+        para3Tooltip?: T;
+        para3Label?: T;
+        para3Suffix?: T;
+        para4?: T;
+        galleryBasketball?: T;
+        galleryTrip?: T;
+        galleryPhotos?: T;
+        galleryPhotosMobile?: T;
+      };
+  contact?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  gallery?:
+    | T
+    | {
+        title?: T;
+        categoryAll?: T;
+        categories?:
+          | T
+          | {
+              Basketball?: T;
+              Porto_Alegre?: T;
+              Nature?: T;
+            };
+      };
+  works?:
+    | T
+    | {
+        heading?: T;
+        description?: T;
+      };
+  skills?:
+    | T
+    | {
+        heading?: T;
+        description?: T;
+        categories?:
+          | T
+          | {
+              Frontend?: T;
+              Mobile?: T;
+              Backend?: T;
+              Database_Tools?: T;
+            };
+      };
+  featuredProjects?:
+    | T
+    | {
+        heading?: T;
+        description?: T;
+        challenge?: T;
+        solution?: T;
+        code?: T;
+        liveDemo?: T;
+        viewAll?: T;
+      };
+  projectBadge?:
+    | T
+    | {
+        in_progress?: T;
+        outdated?: T;
+        completed?: T;
+      };
+  projectsPage?:
+    | T
+    | {
+        heading?: T;
+        description?: T;
+        categoryAll?: T;
+      };
+  projectCard?:
+    | T
+    | {
+        challenge?: T;
+        solution?: T;
+        keyFeatures?: T;
+        technologies?: T;
+        seeMore?: T;
+        code?: T;
+        liveDemo?: T;
+      };
+  projectDetail?:
+    | T
+    | {
+        back?: T;
+        challenge?: T;
+        solution?: T;
+        keyFeatures?: T;
+        technologies?: T;
+        links?: T;
+        viewSource?: T;
+        visitLive?: T;
+      };
+  contactGrid?:
+    | T
+    | {
+        heading?: T;
+        description?: T;
+        linkedinDesc?: T;
+        emailDesc?: T;
+        githubSeeCode?: T;
+        githubStatsSeparator?: T;
+        githubFollowers?: T;
+      };
+  loaderPhrases?:
+    | T
+    | {
+        items?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
+  galleryLightbox?:
+    | T
+    | {
+        seeMore?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

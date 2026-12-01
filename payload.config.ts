@@ -9,6 +9,7 @@ import { Experiences } from './src/collections/Experiences';
 import { Media } from './src/collections/Media';
 import { Projects } from './src/collections/Projects';
 import { Users } from './src/collections/Users';
+import { SiteContent } from './src/globals/SiteContent';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -21,6 +22,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Projects, Experiences],
+  globals: [SiteContent],
   localization: {
     locales: [
       {
