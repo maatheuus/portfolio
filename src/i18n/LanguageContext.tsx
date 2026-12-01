@@ -1,19 +1,31 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState } from 'react';
-import { translations, type Locale } from './translations';
+import { defaultLinks, staticDictionaries, type Dictionary, type SiteLinks } from './siteContent';
+import type { Locale } from './translations';
 
 interface LanguageContextValue {
   locale: Locale;
   toggleLocale: () => void;
-  t: (typeof translations)['en'];
+  t: Dictionary;
+  links: SiteLinks;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = 'portfolio-locale';
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+interface LanguageProviderProps {
+  children: React.ReactNode;
+  dictionaries?: Record<Locale, Dictionary>;
+  links?: SiteLinks;
+}
+
+export function LanguageProvider({
+  children,
+  dictionaries = staticDictionaries,
+  links = defaultLinks,
+}: LanguageProviderProps) {
   const [locale, setLocale] = useState<Locale>('en');
 
   useEffect(() => {
@@ -33,7 +45,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LanguageContext.Provider
-      value={{ locale, toggleLocale, t: translations[locale] }}
+      value={{ locale, toggleLocale, t: dictionaries[locale], links }}
     >
       {children}
     </LanguageContext.Provider>

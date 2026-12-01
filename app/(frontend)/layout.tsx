@@ -2,6 +2,7 @@ import Loader from '@/src/components/UI/Loader';
 import Nav from '@/src/components/UI/Nav';
 import PageTransition from '@/src/components/UI/PageTransition';
 import { LanguageProvider } from '@/src/i18n/LanguageContext';
+import { getSiteContent } from '@/src/lib/payload';
 import { Analytics } from '@vercel/analytics/next';
 import { AnimatePresence } from 'framer-motion';
 import type { Metadata } from 'next';
@@ -95,16 +96,18 @@ export const metadata: Metadata = {
   category: 'technology',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { dictionaries, links } = await getSiteContent();
+
   return (
     <ViewTransitions>
       <html lang="en" suppressHydrationWarning>
         <body className="bg-primary-black font-alice">
-          <LanguageProvider>
+          <LanguageProvider dictionaries={dictionaries} links={links}>
             <Loader />
             <AnimatePresence mode="wait">
               <PageTransition>

@@ -5,6 +5,14 @@ import { allProjects } from '../components/UI/projectsPage/mock';
 import { timelineData } from '../components/UI/timeline/utils';
 import { projectsPt } from '../i18n/projectsTranslations';
 import { timelineTranslationsPt } from '../i18n/timelineTranslations';
+import {
+  defaultLinks,
+  resolveLinks,
+  resolveSiteContent,
+  staticDictionaries,
+  type Dictionary,
+  type SiteLinks,
+} from '../i18n/siteContent';
 import type { Experience, Media, Project } from '../payload-types';
 import type { ImageProps } from '../components/UI/Gallery';
 import { basketImg, photos, poaImg } from '../util/imageData';
@@ -316,4 +324,42 @@ export async function getGalleryImages(category?: string): Promise<ImageProps[]>
   const allImages = [...basketImg, ...poaImg, ...photos];
   if (!category || category === 'All') return allImages;
   return allImages.filter((img) => img.category === category);
+}
+
+export interface SiteContentData {
+  dictionaries: Record<Locale, Dictionary>;
+  links: SiteLinks;
+}
+
+/**
+ * Fetches editable site texts and links. Missing/blank values (or an offline DB)
+ * fall back to the static dictionary, so the site always renders.
+ */
+export async function getSiteContent(): Promise<SiteContentData> {
+  const fallback: SiteContentData = {
+    dictionaries: staticDictionaries,
+    links: defaultLinks,
+  };
+
+  const payload = await getPayloadClient();
+  if (!payload) return fallback;
+
+  try {
+    const [en, pt] = await Promise.all(
+      (['en', 'pt'] as const).map((locale) =>
+        payload.findGlobal({ slug: 'site-content', locale, fallbackLocale: false, depth: 0 }),
+      ),
+    );
+
+    return {
+      dictionaries: {
+        en: resolveSiteContent('en', en),
+        pt: resolveSiteContent('pt', pt),
+      },
+      links: resolveLinks(en?.links),
+    };
+  } catch (err) {
+    console.warn('[Payload DAL] Could not load site content, using fallback:', err);
+    return fallback;
+  }
 }
