@@ -3,13 +3,11 @@ import { LinkedinLogoIcon, MailboxIcon } from '@phosphor-icons/react';
 export const contactLinks = [
   {
     title: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/matheusmaat/',
     icon: LinkedinLogoIcon,
     gridClass: '',
   },
   {
     title: 'Email',
-    href: 'mailto:maat.mbx@gmail.com',
     icon: MailboxIcon,
     gridClass: '',
   },

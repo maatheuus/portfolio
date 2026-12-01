@@ -25,7 +25,7 @@ interface FeaturedProjectsProps {
 }
 
 const FeaturedProjects = ({ initialProjects }: FeaturedProjectsProps) => {
-  const { t, locale } = useLanguage();
+  const { t, locale, home } = useLanguage();
   // Use server-provided bilingual data when available; fall back to the client-side hook otherwise.
   const hookProjects = useLocalizedProjects();
   const featuredProjects = initialProjects
@@ -36,8 +36,8 @@ const FeaturedProjects = ({ initialProjects }: FeaturedProjectsProps) => {
     <Layout>
       <div className="container mx-auto px-4">
         <HeadingTopText
-          title={t.featuredProjects.heading}
-          description={t.featuredProjects.description}
+          title={home.featuredProjectsHeading}
+          description={home.featuredProjectsDescription}
         />
 
         <div className="space-y-20">

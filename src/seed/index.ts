@@ -15,6 +15,11 @@ if (typeof process.loadEnvFile === 'function') {
   if (fs.existsSync(env)) process.loadEnvFile(env);
 }
 
+import {
+  getDefaultAbout,
+  getDefaultHome,
+  getDefaultSiteSettings,
+} from '../i18n/siteContent';
 import { projectsSeedData } from './projectsData';
 import { timelineData } from '../components/UI/timeline/utils';
 import { projectsPt } from '../i18n/projectsTranslations';
@@ -39,6 +44,136 @@ async function seed() {
   } else {
     console.log('ℹ️ Users already exist, skipping admin creation.');
   }
+
+  // Seed Globals (Home, About, SiteSettings)
+  const forceContent = process.argv.includes('--force-content');
+  console.log('📝 Seeding Home, About and Site Settings globals...');
+
+  // Home
+  const existingHome = (await payload.findGlobal({
+    slug: 'home' as never,
+    locale: 'pt',
+    fallbackLocale: false,
+    depth: 0,
+  })) as Record<string, unknown>;
+
+  if (existingHome?.heroHeading && !forceContent) {
+    console.log('  ℹ️ Home global already seeded (use --force-content to overwrite).');
+  } else {
+    const homePt = getDefaultHome('pt');
+    const homeEn = getDefaultHome('en');
+
+    const savedHomePt = (await payload.updateGlobal({
+      slug: 'home' as never,
+      locale: 'pt',
+      data: {
+        ...homePt,
+        skillCategories: homePt.skillCategories.map((c) => ({
+          title: c.title,
+          icon: c.icon,
+          skills: c.skills.map((name) => ({ name })),
+        })),
+      } as never,
+    })) as { skillCategories?: Array<{ id?: string; skills?: Array<{ id?: string; name: string }> }> };
+
+    await payload.updateGlobal({
+      slug: 'home' as never,
+      locale: 'en',
+      data: {
+        ...homeEn,
+        skillCategories: homeEn.skillCategories.map((c, idx) => ({
+          id: savedHomePt.skillCategories?.[idx]?.id,
+          title: c.title,
+          icon: c.icon,
+          skills: c.skills.map((name, sIdx) => ({
+            id: savedHomePt.skillCategories?.[idx]?.skills?.[sIdx]?.id,
+            name,
+          })),
+        })),
+      } as never,
+    });
+    console.log('  ✨ Home global seeded (pt & en)');
+  }
+
+  // About
+  const existingAbout = (await payload.findGlobal({
+    slug: 'about' as never,
+    locale: 'pt',
+    fallbackLocale: false,
+    depth: 0,
+  })) as Record<string, unknown>;
+
+  if (existingAbout?.title && !forceContent) {
+    console.log('  ℹ️ About global already seeded (use --force-content to overwrite).');
+  } else {
+    const aboutPt = getDefaultAbout('pt');
+    const aboutEn = getDefaultAbout('en');
+
+    const savedAboutPt = (await payload.updateGlobal({
+      slug: 'about' as never,
+      locale: 'pt',
+      data: aboutPt as never,
+    })) as { galleries?: Array<{ id?: string }> };
+
+    await payload.updateGlobal({
+      slug: 'about' as never,
+      locale: 'en',
+      data: {
+        ...aboutEn,
+        galleries: aboutEn.galleries.map((g, idx) => ({
+          id: savedAboutPt.galleries?.[idx]?.id,
+          ...g,
+        })),
+      } as never,
+    });
+    console.log('  ✨ About global seeded (pt & en)');
+  }
+
+  // Site Settings
+  const existingSettings = (await payload.findGlobal({
+    slug: 'site-settings' as never,
+    locale: 'pt',
+    fallbackLocale: false,
+    depth: 0,
+  })) as Record<string, unknown>;
+
+  if (
+    Array.isArray(existingSettings?.socialLinks) &&
+    existingSettings.socialLinks.length > 0 &&
+    !forceContent
+  ) {
+    console.log('  ℹ️ Site Settings global already seeded (use --force-content to overwrite).');
+  } else {
+    const settingsPt = getDefaultSiteSettings('pt');
+    const settingsEn = getDefaultSiteSettings('en');
+
+    const savedSettingsPt = (await payload.updateGlobal({
+      slug: 'site-settings' as never,
+      locale: 'pt',
+      data: settingsPt as never,
+    })) as {
+      socialLinks?: Array<{ id?: string }>;
+      navLinks?: Array<{ id?: string }>;
+    };
+
+    await payload.updateGlobal({
+      slug: 'site-settings' as never,
+      locale: 'en',
+      data: {
+        ...settingsEn,
+        socialLinks: settingsEn.socialLinks.map((item, idx) => ({
+          id: savedSettingsPt.socialLinks?.[idx]?.id,
+          ...item,
+        })),
+        navLinks: settingsEn.navLinks.map((item, idx) => ({
+          id: savedSettingsPt.navLinks?.[idx]?.id,
+          ...item,
+        })),
+      } as never,
+    });
+    console.log('  ✨ Site Settings global seeded (pt & en)');
+  }
+  console.log('');
 
   // 2. Helper to get or upload media
   const uploadedMediaMap = new Map<string, number>();

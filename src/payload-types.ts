@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     projects: Project;
     experiences: Experience;
+    pages: Page;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -91,8 +93,16 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('pt' | 'en') | ('pt' | 'en')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    home: Home;
+    about: About;
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: 'pt' | 'en';
   widgets: {
     collections: CollectionsWidget;
@@ -265,6 +275,85 @@ export interface Experience {
   createdAt: string;
 }
 /**
+ * Crie novas páginas dinâmicas montando blocos (Hero, Texto Rico, Galeria, Botões e Contato).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Ex: "uses" ou "now" → acessível em /uses
+   */
+  slug: string;
+  status: 'published' | 'draft';
+  description?: string | null;
+  layout?:
+    | (
+        | {
+            heading: string;
+            subheading?: string | null;
+            showContactLinks?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            heading?: string | null;
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            heading?: string | null;
+            category?: ('All' | 'Nature' | 'Basketball' | 'Porto Alegre' | 'Project') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'imageGallery';
+          }
+        | {
+            heading: string;
+            description?: string | null;
+            buttons?:
+              | {
+                  label: string;
+                  url: string;
+                  style?: ('primary' | 'secondary') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            showHeading?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactGrid';
+          }
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -303,6 +392,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'experiences';
         value: number | Experience;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -473,6 +566,70 @@ export interface ExperiencesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  status?: T;
+  description?: T;
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              showContactLinks?: T;
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              heading?: T;
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        imageGallery?:
+          | T
+          | {
+              heading?: T;
+              category?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cta?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        contactGrid?:
+          | T
+          | {
+              showHeading?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -510,6 +667,250 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Conteúdo da página inicial: Hero, destaques com tooltip/link e Skills.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  heroHeading: string;
+  heroSubtext?: string | null;
+  /**
+   * Ex: "But besides that:" / "Mas além disso:"
+   */
+  besidesIntro?: string | null;
+  /**
+   * Adicione, remova ou arraste para reordenar os itens exibidos abaixo do subtítulo.
+   */
+  highlights?:
+    | {
+        prefix?: string | null;
+        label: string;
+        suffix?: string | null;
+        tooltip?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  skillsHeading?: string | null;
+  skillsDescription?: string | null;
+  /**
+   * Arraste para reordenar categorias ou adicione novas tecnologias.
+   */
+  skillCategories?:
+    | {
+        title: string;
+        icon?: ('code' | 'mobile' | 'backend' | 'database' | 'cloud' | 'wrench' | 'palette' | 'terminal') | null;
+        skills?:
+          | {
+              name: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  featuredProjectsHeading?: string | null;
+  featuredProjectsDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Conteúdo da página Sobre Mim com editor Rich Text (negrito, links, listas) e galerias.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  title: string;
+  description?: string | null;
+  /**
+   * Use negrito (Cmd+B), itálico e links diretamente no editor.
+   */
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  milestone?: {
+    label?: string | null;
+    tooltip?: string | null;
+    suffix?: string | null;
+  };
+  breaksIntro?: string | null;
+  /**
+   * Adicione ou reordene as galerias exibidas no final da página About.
+   */
+  galleries?:
+    | {
+        title: string;
+        mobileTitle?: string | null;
+        category: 'Basketball' | 'Porto Alegre' | 'Nature';
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Links sociais dinâmicos, barra de navegação inferior e textos da seção de contato.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Adicione, remova ou arraste para reordenar seus links. Você pode escolher onde cada link aparece.
+   */
+  socialLinks?:
+    | {
+        platform: 'linkedin' | 'email' | 'github' | 'instagram' | 'twitter' | 'youtube' | 'whatsapp' | 'website';
+        label: string;
+        url: string;
+        cardTitle?: string | null;
+        description?: string | null;
+        showInHeader?: boolean | null;
+        showInContactGrid?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Usado no card interativo do GitHub com gráfico de contribuições e estatísticas.
+   */
+  githubUsername?: string | null;
+  /**
+   * Adicione links para novas páginas criadas na coleção Pages (ex: /uses, /now) ou reordene o menu.
+   */
+  navLinks?:
+    | {
+        label: string;
+        href: string;
+        icon?: ('home' | 'user' | 'suitcase' | 'desktop' | 'contact' | 'file' | 'sparkle' | 'camera') | null;
+        id?: string | null;
+      }[]
+    | null;
+  contactPageTitle?: string | null;
+  contactPageDescription?: string | null;
+  contactGridHeading?: string | null;
+  contactGridDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  heroHeading?: T;
+  heroSubtext?: T;
+  besidesIntro?: T;
+  highlights?:
+    | T
+    | {
+        prefix?: T;
+        label?: T;
+        suffix?: T;
+        tooltip?: T;
+        url?: T;
+        id?: T;
+      };
+  skillsHeading?: T;
+  skillsDescription?: T;
+  skillCategories?:
+    | T
+    | {
+        title?: T;
+        icon?: T;
+        skills?:
+          | T
+          | {
+              name?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  featuredProjectsHeading?: T;
+  featuredProjectsDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  bio?: T;
+  milestone?:
+    | T
+    | {
+        label?: T;
+        tooltip?: T;
+        suffix?: T;
+      };
+  breaksIntro?: T;
+  galleries?:
+    | T
+    | {
+        title?: T;
+        mobileTitle?: T;
+        category?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        label?: T;
+        url?: T;
+        cardTitle?: T;
+        description?: T;
+        showInHeader?: T;
+        showInContactGrid?: T;
+        id?: T;
+      };
+  githubUsername?: T;
+  navLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        icon?: T;
+        id?: T;
+      };
+  contactPageTitle?: T;
+  contactPageDescription?: T;
+  contactGridHeading?: T;
+  contactGridDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
