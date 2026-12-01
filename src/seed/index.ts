@@ -15,6 +15,7 @@ if (typeof process.loadEnvFile === 'function') {
   if (fs.existsSync(env)) process.loadEnvFile(env);
 }
 
+import { defaultLinks, siteContentToData } from '../i18n/siteContent';
 import { projectsSeedData } from './projectsData';
 import { timelineData } from '../components/UI/timeline/utils';
 import { projectsPt } from '../i18n/projectsTranslations';
@@ -39,6 +40,24 @@ async function seed() {
   } else {
     console.log('ℹ️ Users already exist, skipping admin creation.');
   }
+
+  // Site content global (texts + links), seeded from the static dictionaries.
+  console.log('📝 Seeding site content (texts and links)...');
+  const existingContent = await payload.findGlobal({ slug: 'site-content', locale: 'pt', fallbackLocale: false, depth: 0 });
+  const alreadySeeded = Boolean(existingContent?.nav?.home);
+  if (alreadySeeded && !process.argv.includes('--force-content')) {
+    console.log('  ℹ️ Site content already exists (use --force-content to overwrite).');
+  } else {
+    for (const locale of ['en', 'pt'] as const) {
+      await payload.updateGlobal({
+        slug: 'site-content',
+        locale,
+        data: { ...siteContentToData(locale), links: defaultLinks } as never,
+      });
+      console.log(`  ✨ Site content seeded (${locale})`);
+    }
+  }
+  console.log('');
 
   // 2. Helper to get or upload media
   const uploadedMediaMap = new Map<string, number>();
