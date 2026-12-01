@@ -15,7 +15,7 @@ const Timeline = ({ initialItems }: TimelineProps) => {
   const { t } = useLanguage();
 
   return (
-    <section className="py-20" ref={containerRef}>
+    <section className="pb-12 pt-0" ref={containerRef}>
       <div className="container mx-auto px-4">
         <HeadingTopText title={t.works.heading} description={t.works.description} />
         <TimelineContent initialItems={initialItems} />
