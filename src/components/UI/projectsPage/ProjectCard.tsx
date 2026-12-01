@@ -16,7 +16,7 @@ import {
   type ProjectStatus,
 } from '../featuredProjects/ProjectBadge';
 import useOverlapDetector from './hooks/useOverlapDetector';
-import type { allProjects } from './mock';
+import type { LocalizedProject } from '@/src/lib/payload';
 
 const titleClasses = 'text-lg font-bold text-primary-white md:text-xl';
 
@@ -24,7 +24,7 @@ const ProjectCard = ({
   project,
   index,
 }: {
-  project: (typeof allProjects)[number];
+  project: LocalizedProject;
   index: number;
 }) => {
   const { t } = useLanguage();
