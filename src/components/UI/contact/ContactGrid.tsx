@@ -18,10 +18,11 @@ export const ContactGrid = ({
   className,
   ...props
 }: ContactGridProps) => {
-  const { t } = useLanguage();
+  const { t, links: siteLinks } = useLanguage();
 
   const links = contactLinks.map((link) => ({
     ...link,
+    href: link.title === 'LinkedIn' ? siteLinks.linkedin : `mailto:${siteLinks.email}`,
     description:
       link.title === 'LinkedIn' ? t.contactGrid.linkedinDesc : t.contactGrid.emailDesc,
   }));

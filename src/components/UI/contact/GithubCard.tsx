@@ -6,7 +6,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/src/i18n/LanguageContext';
 import { itemVariants } from './utils';
 
-const GITHUB_USERNAME = 'maatheuus';
 const MAX_TILT = 10;
 
 interface Stats {
@@ -15,7 +14,8 @@ interface Stats {
 }
 
 const GithubCard = () => {
-  const { t } = useLanguage();
+  const { t, links } = useLanguage();
+  const githubUsername = links.github.replace(/\/+$/, '').split('/').pop() ?? '';
   const ref = useRef<HTMLAnchorElement>(null);
   const [stats, setStats] = useState<Stats | null>(null);
   const [chartFailed, setChartFailed] = useState(false);
@@ -45,7 +45,7 @@ const GithubCard = () => {
   useEffect(() => {
     let cancelled = false;
 
-    fetch(`https://api.github.com/users/${GITHUB_USERNAME}`)
+    fetch(`https://api.github.com/users/${githubUsername}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!cancelled && data) {
@@ -57,12 +57,12 @@ const GithubCard = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [githubUsername]);
 
   return (
     <motion.a
       ref={ref}
-      href={`https://github.com/${GITHUB_USERNAME}`}
+      href={links.github}
       target="_blank"
       rel="noopener noreferrer"
       variants={itemVariants}
@@ -95,7 +95,7 @@ const GithubCard = () => {
         {!chartFailed && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={`https://ghchart.rshah.org/FFBA08/${GITHUB_USERNAME}`}
+            src={`https://ghchart.rshah.org/FFBA08/${githubUsername}`}
             alt="GitHub contribution graph"
             className="h-auto w-full max-w-md opacity-80 transition-opacity duration-300 group-hover:opacity-100 sm:w-1/2"
             loading="lazy"

@@ -21,21 +21,21 @@ export default function ContactLinks({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  const { t } = useLanguage();
+  const { t, links: siteLinks } = useLanguage();
 
   const links: LinkData[] = [
     {
-      href: 'https://www.linkedin.com/in/matheusmaat/',
+      href: siteLinks.linkedin,
       icon: LinkedinLogoIcon,
       text: t.contactLinks.linkedin,
     },
     {
-      href: 'mailto:maat.mbx@gmail.com',
+      href: `mailto:${siteLinks.email}`,
       icon: AtIcon,
       text: t.contactLinks.email,
     },
     {
-      href: 'https://github.com/maatheuus',
+      href: siteLinks.github,
       icon: GithubLogoIcon,
       text: t.contactLinks.github,
     },
