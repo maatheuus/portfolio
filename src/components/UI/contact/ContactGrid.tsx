@@ -5,9 +5,11 @@ import { twMerge } from 'tailwind-merge';
 import HeadingTopText from '../../Layout/HeadingTopText';
 import Layout from '../../Layout/Layout';
 import { useLanguage } from '@/src/i18n/LanguageContext';
+import { formatSocialHref } from '@/src/i18n/siteContent';
+import { socialCardIcons } from '../socialIcons';
 import ContactCard from './ContactCard';
 import GithubCard from './GithubCard';
-import { contactLinks, containerVariants } from './utils';
+import { containerVariants } from './utils';
 
 interface ContactGridProps extends React.HTMLAttributes<HTMLDivElement> {
   isContactPage?: boolean;
@@ -18,22 +20,25 @@ export const ContactGrid = ({
   className,
   ...props
 }: ContactGridProps) => {
-  const { t, links: siteLinks } = useLanguage();
+  const { settings } = useLanguage();
 
-  const links = contactLinks.map((link) => ({
-    ...link,
-    href: link.title === 'LinkedIn' ? siteLinks.linkedin : `mailto:${siteLinks.email}`,
-    description:
-      link.title === 'LinkedIn' ? t.contactGrid.linkedinDesc : t.contactGrid.emailDesc,
-  }));
+  const links = settings.socialLinks
+    .filter((item) => item.showInContactGrid)
+    .map((item) => ({
+      title: item.cardTitle || item.label,
+      description: item.description,
+      href: formatSocialHref(item.platform, item.url),
+      icon: socialCardIcons[item.platform] || socialCardIcons.website,
+      gridClass: '',
+    }));
 
   return (
     <Layout className={twMerge('py-8 md:py-10 lg:py-16', className)} {...props}>
       <div className="container mx-auto max-w-4xl px-4 text-center">
         {!isContactPage && (
           <HeadingTopText
-            title={t.contactGrid.heading}
-            description={t.contactGrid.description}
+            title={settings.contactGridHeading}
+            description={settings.contactGridDescription}
           />
         )}
 
@@ -44,10 +49,10 @@ export const ContactGrid = ({
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
         >
-          {links.map((link) => (
-            <ContactCard key={link.title} {...link} icon={link.icon} />
+          {links.map((link, idx) => (
+            <ContactCard key={`${link.title}-${idx}`} {...link} icon={link.icon} />
           ))}
-          <GithubCard />
+          {settings.githubUsername && <GithubCard />}
         </motion.div>
       </div>
     </Layout>

@@ -14,8 +14,9 @@ interface Stats {
 }
 
 const GithubCard = () => {
-  const { t, links } = useLanguage();
-  const githubUsername = links.github.replace(/\/+$/, '').split('/').pop() ?? '';
+  const { t, settings } = useLanguage();
+  const githubUsername = settings.githubUsername.replace(/^@/, '').trim();
+  const githubUrl = `https://github.com/${githubUsername}`;
   const ref = useRef<HTMLAnchorElement>(null);
   const [stats, setStats] = useState<Stats | null>(null);
   const [chartFailed, setChartFailed] = useState(false);
@@ -62,7 +63,7 @@ const GithubCard = () => {
   return (
     <motion.a
       ref={ref}
-      href={links.github}
+      href={githubUrl}
       target="_blank"
       rel="noopener noreferrer"
       variants={itemVariants}

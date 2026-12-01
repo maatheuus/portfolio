@@ -1,8 +1,9 @@
+import { LivePreviewListener } from '@/src/components/LivePreviewListener';
 import Loader from '@/src/components/UI/Loader';
 import Nav from '@/src/components/UI/Nav';
 import PageTransition from '@/src/components/UI/PageTransition';
 import { LanguageProvider } from '@/src/i18n/LanguageContext';
-import { getSiteContent } from '@/src/lib/payload';
+import { getCmsBundle } from '@/src/lib/payload';
 import { Analytics } from '@vercel/analytics/next';
 import { AnimatePresence } from 'framer-motion';
 import type { Metadata } from 'next';
@@ -101,13 +102,14 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { dictionaries, links } = await getSiteContent();
+  const cms = await getCmsBundle();
 
   return (
     <ViewTransitions>
       <html lang="en" suppressHydrationWarning>
         <body className="bg-primary-black font-alice">
-          <LanguageProvider dictionaries={dictionaries} links={links}>
+          <LivePreviewListener />
+          <LanguageProvider cms={cms}>
             <Loader />
             <AnimatePresence mode="wait">
               <PageTransition>
