@@ -65,7 +65,7 @@ const ProjectCard = ({
           images={project.images}
           className={
             overlayVisible
-              ? 'relative before:absolute before:inset-0 before:z-10 before:size-full before:bg-primary-black/60 before:opacity-100 before:transition-all before:duration-300 before:content-[""]'
+              ? 'relative before:pointer-events-none before:absolute before:inset-0 before:z-20 before:size-full before:bg-primary-black/90 before:opacity-100 before:backdrop-blur-[2px] before:transition-all before:duration-300 before:content-[""] lg:before:bg-primary-black/60'
               : 'before:opacity-0'
           }
         />
