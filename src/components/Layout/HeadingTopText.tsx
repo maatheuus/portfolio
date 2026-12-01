@@ -7,10 +7,10 @@ import Heading from '../Layout/Heading';
 import Text from '../Layout/Text';
 
 const fadeInAnimation = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 14 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5, ease: 'easeInOut' },
+  viewport: { once: true, margin: '-40px' },
+  transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const },
 };
 
 interface HeadingTopTextProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -32,7 +32,7 @@ export default function HeadingTopText({
         {title}
       </Heading>
       {description && (
-        <Text className="mx-auto max-w-2xl text-base md:text-lg text-primary-grey">
+        <Text className="mx-auto max-w-2xl text-base text-primary-grey md:text-lg">
           {description}
         </Text>
       )}

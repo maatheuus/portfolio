@@ -15,6 +15,8 @@ import Layout from '../Layout/Layout';
 import { useLanguage } from '@/src/i18n/LanguageContext';
 import type { translations } from '@/src/i18n/translations';
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 type Skill = {
   name: string;
 };
@@ -73,6 +75,41 @@ const skillsData: SkillCategory[] = [
   },
 ];
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 18 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.42,
+      ease: EASE,
+      staggerChildren: 0.06,
+    },
+  },
+};
+
+const categoryVariants = {
+  hidden: { opacity: 0, y: 12 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.35,
+      ease: EASE,
+      staggerChildren: 0.025,
+    },
+  },
+};
+
+const tagVariants = {
+  hidden: { opacity: 0, scale: 0.92 },
+  show: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.25, ease: EASE },
+  },
+};
+
 const Skills = ({
   className,
   ...props
@@ -85,23 +122,16 @@ const Skills = ({
         <HeadingTopText title={t.skills.heading} description={t.skills.description} />
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="group flex flex-col rounded-lg border border-zinc-800 bg-zinc-900/50 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg md:p-6 lg:col-span-2 lg:px-6 lg:py-2"
+          variants={cardVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-40px' }}
+          className="group flex flex-col rounded-lg border border-zinc-800 bg-zinc-900/50 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:p-6 lg:col-span-2 lg:px-6 lg:py-2"
         >
-          {skillsData.map((category, index) => (
+          {skillsData.map((category) => (
             <motion.div
               key={category.category}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{
-                duration: 0.5,
-                delay: (index + 1) * 0.1,
-                ease: 'easeOut',
-              }}
+              variants={categoryVariants}
               className="flex flex-col py-4 md:py-6"
             >
               <div className="mb-5 flex items-center gap-4">
@@ -111,17 +141,11 @@ const Skills = ({
                 </h3>
               </div>
               <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, skillIndex) => (
+                {category.skills.map((skill) => (
                   <motion.div
                     key={skill.name}
-                    whileHover={{ scale: 1.08, y: -2 }}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.3,
-                      delay: (index + 1) * 0.1 + skillIndex * 0.08,
-                    }}
+                    variants={tagVariants}
+                    whileHover={{ scale: 1.06, y: -2 }}
                     className="tags"
                   >
                     {skill.name}
