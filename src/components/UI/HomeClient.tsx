@@ -1,14 +1,16 @@
 'use client';
 
 import Heading from '@/src/components/Layout/Heading';
-import Layout from '@/src/components/Layout/Layout';
 import Text from '@/src/components/Layout/Text';
 import ContactLinks from '@/src/components/UI/ContactLinks';
 import Skills from '@/src/components/UI/Skills';
 import Tooltip from '@/src/helpers/Tooltip';
 import { useLanguage } from '@/src/i18n/LanguageContext';
 import useScrollPage from '@/src/util/scrollPage';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Client component: renders the hero section of the home page.
@@ -19,14 +21,42 @@ export default function HomeClient() {
   const { home } = useLanguage();
 
   return (
-    <Layout>
-      <ContactLinks />
+    <>
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: EASE }}
+      >
+        <ContactLinks />
+      </motion.div>
+
       <div>
-        <Heading as="h1" className="mb-8 text-3xl md:text-5xl lg:text-7xl">
-          {home.heroHeading}
-        </Heading>{' '}
-        <Text className="max-w-2xl text-base md:text-lg">{home.heroSubtext}</Text>
-        <div className="inline-flex flex-wrap gap-x-1">
+        <div className="mb-8 overflow-hidden pb-1">
+          <motion.div
+            initial={{ opacity: 0, y: '100%' }}
+            animate={{ opacity: 1, y: '0%' }}
+            transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
+          >
+            <Heading as="h1" className="text-3xl md:text-5xl lg:text-7xl">
+              {home.heroHeading}
+            </Heading>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, delay: 0.16, ease: EASE }}
+        >
+          <Text className="max-w-2xl text-base md:text-lg">{home.heroSubtext}</Text>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, delay: 0.22, ease: EASE }}
+          className="inline-flex flex-wrap gap-x-1"
+        >
           {home.besidesIntro && <Text>{home.besidesIntro}</Text>}
           {home.highlights.map((item, idx) => {
             const isExternal = Boolean(item.url && /^https?:\/\//.test(item.url));
@@ -53,9 +83,10 @@ export default function HomeClient() {
               </Text>
             );
           })}
-        </div>
+        </motion.div>
       </div>
+
       <Skills />
-    </Layout>
+    </>
   );
 }

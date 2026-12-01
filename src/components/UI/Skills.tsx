@@ -19,6 +19,8 @@ import Layout from '../Layout/Layout';
 import { useLanguage } from '@/src/i18n/LanguageContext';
 import type { SkillIconKey } from '@/src/i18n/siteContent';
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 const skillIconMap: Record<SkillIconKey, Icon> = {
   code: CodeIcon,
   mobile: DeviceMobileIcon,
@@ -28,6 +30,41 @@ const skillIconMap: Record<SkillIconKey, Icon> = {
   wrench: WrenchIcon,
   palette: PaletteIcon,
   terminal: TerminalWindowIcon,
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 18 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.42,
+      ease: EASE,
+      staggerChildren: 0.06,
+    },
+  },
+};
+
+const categoryVariants = {
+  hidden: { opacity: 0, y: 12 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.35,
+      ease: EASE,
+      staggerChildren: 0.025,
+    },
+  },
+};
+
+const tagVariants = {
+  hidden: { opacity: 0, scale: 0.92 },
+  show: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.25, ease: EASE },
+  },
 };
 
 const Skills = ({
@@ -42,25 +79,18 @@ const Skills = ({
         <HeadingTopText title={home.skillsHeading} description={home.skillsDescription} />
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="group flex flex-col rounded-lg border border-zinc-800 bg-zinc-900/50 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg md:p-6 lg:col-span-2 lg:px-6 lg:py-2"
+          variants={cardVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-40px' }}
+          className="group flex flex-col rounded-lg border border-zinc-800 bg-zinc-900/50 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:p-6 lg:col-span-2 lg:px-6 lg:py-2"
         >
           {home.skillCategories.map((category, index) => {
             const IconComponent = skillIconMap[category.icon] || CodeIcon;
             return (
               <motion.div
                 key={`${category.title}-${index}`}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-100px' }}
-                transition={{
-                  duration: 0.5,
-                  delay: (index + 1) * 0.1,
-                  ease: 'easeOut',
-                }}
+                variants={categoryVariants}
                 className="flex flex-col py-4 md:py-6"
               >
                 <div className="mb-5 flex items-center gap-4">
@@ -73,14 +103,8 @@ const Skills = ({
                   {category.skills.map((skill, skillIndex) => (
                     <motion.div
                       key={`${skill}-${skillIndex}`}
-                      whileHover={{ scale: 1.08, y: -2 }}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 0.3,
-                        delay: (index + 1) * 0.1 + skillIndex * 0.08,
-                      }}
+                      variants={tagVariants}
+                      whileHover={{ scale: 1.06, y: -2 }}
                       className="tags"
                     >
                       {skill}

@@ -47,7 +47,7 @@ export const ContactGrid = ({
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.15 }}
         >
           {links.map((link, idx) => (
             <ContactCard key={`${link.title}-${idx}`} {...link} icon={link.icon} />

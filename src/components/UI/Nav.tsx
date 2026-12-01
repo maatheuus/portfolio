@@ -50,7 +50,7 @@ export default function Nav() {
 
   return (
     <nav>
-      <ul className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-6 rounded-full border border-neutral-100/10 bg-neutral-950/80 bg-opacity-50 px-6 text-sm shadow-lg backdrop-blur-sm backdrop-filter">
+      <ul className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-6 rounded-full border border-white/15 bg-primary-black/95 px-6 text-sm shadow-2xl backdrop-blur-md sm:bg-neutral-950/85">
         {settings.navLinks.map((link) => {
           const IconComponent = navIconMap[link.icon] || FileTextIcon;
           return (

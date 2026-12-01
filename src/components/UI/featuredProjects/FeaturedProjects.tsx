@@ -44,10 +44,10 @@ const FeaturedProjects = ({ initialProjects }: FeaturedProjectsProps) => {
           {featuredProjects.map((project) => (
             <motion.article
               key={project.title}
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-150px' }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="group"
             >
               <div className="relative mb-8 overflow-hidden rounded-lg">

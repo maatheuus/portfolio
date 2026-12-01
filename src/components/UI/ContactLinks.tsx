@@ -66,13 +66,15 @@ function BlockLink({ icon: Icon, text, href }: LinkData) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center gap-2 rounded-full border border-primary-grey px-4 py-2 transition-colors duration-300 hover:border-secondary-yellow hover:bg-primary-grey/5"
+      aria-label={text}
+      title={text}
+      className="group flex h-10 w-10 items-center justify-center gap-2 rounded-full border border-primary-grey transition-colors duration-300 hover:border-secondary-yellow hover:bg-primary-grey/5 sm:h-auto sm:w-auto sm:px-4 sm:py-2"
     >
       <Icon
         size={20}
         className="text-primary-grey transition-colors duration-300 group-hover:text-secondary-yellow"
       />
-      <span className="text-sm font-medium text-primary-grey transition-colors duration-300 group-hover:text-secondary-yellow">
+      <span className="hidden text-sm font-medium text-primary-grey transition-colors duration-300 group-hover:text-secondary-yellow sm:inline">
         {text}
       </span>
     </Link>
