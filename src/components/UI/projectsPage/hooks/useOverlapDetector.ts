@@ -13,8 +13,12 @@ function useOverlapDetector(
 
     const check = () => {
       rafRef.current = null;
-      const imgRect = imgRef.current!.getBoundingClientRect();
-      const textRect = textRef.current!.getBoundingClientRect();
+      const imgEl = imgRef.current;
+      const textEl = textRef.current;
+      if (!imgEl || !textEl) return;
+
+      const imgRect = imgEl.getBoundingClientRect();
+      const textRect = textEl.getBoundingClientRect();
 
       // interseção vertical
       const intersectTop = Math.max(textRect.top, imgRect.top);
@@ -46,10 +50,11 @@ function useOverlapDetector(
     if (textRef.current) ro.observe(textRef.current);
 
     // check inicial *após* paint (evita estado true por causa de SSR/layout ainda não pronto)
-    requestAnimationFrame(check);
+    rafRef.current = requestAnimationFrame(check);
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
       window.removeEventListener('scroll', onScrollOrResize);
       window.removeEventListener('resize', onScrollOrResize);
       ro.disconnect();
