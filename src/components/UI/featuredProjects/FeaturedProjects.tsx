@@ -1,6 +1,10 @@
 'use client';
 
-import { ArrowUpRightIcon, GithubLogoIcon } from '@phosphor-icons/react';
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  GithubLogoIcon,
+} from '@phosphor-icons/react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import HeadingTopText from '../../Layout/HeadingTopText';
@@ -55,39 +59,65 @@ const FeaturedProjects = ({ initialProjects }: FeaturedProjectsProps) => {
                 <ProjectsCarousel images={project.images} />
               </div>
 
-              <div className="mb-2 flex flex-wrap items-center gap-4">
-                <h3 className="text-3xl font-bold">{project.title}</h3>
-                <ProjectBadge status={project.status as ProjectStatus} />
+              <div className="group/project relative select-none rounded-lg md:select-auto">
+                <div className="mb-2 flex flex-wrap items-center gap-4">
+                  <h3 className="text-3xl font-bold text-primary-white">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="transition-colors duration-200 after:absolute after:inset-0 hover:text-secondary-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-yellow group-hover/project:text-secondary-yellow"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+                  <ProjectBadge status={project.status as ProjectStatus} />
+                </div>
+
+                <p className="mb-6 text-lg text-primary-lightgrey">
+                  {project.tagline}
+                </p>
+
+                <div className="mb-6 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="tags">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="max-w-none space-y-4">
+                  <div>
+                    <h4 className="mb-1 text-lg font-semibold text-secondary-yellow">
+                      {t.featuredProjects.challenge}
+                    </h4>
+                    <p className="text-base leading-relaxed text-primary-white/90">
+                      {project.shortChallenge}
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="mb-1 text-lg font-semibold text-secondary-yellow">
+                      {t.featuredProjects.solution}
+                    </h4>
+                    <p className="text-base leading-relaxed text-primary-white/90">
+                      {project.shortSolution}
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <p className="mb-6 text-lg text-zinc-400">{project.tagline}</p>
-
-              <div className="mb-6 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="tags">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="prose prose-invert max-w-none">
-                <h4 className="text-lg font-semibold text-secondary-yellow">
-                  {t.featuredProjects.challenge}
-                </h4>
-                <p className="text-base">{project.shortChallenge}</p>
-                <h4 className="text-lg font-semibold text-secondary-yellow">
-                  {t.featuredProjects.solution}
-                </h4>
-                <p className="text-base">{project.shortSolution}</p>
-              </div>
-
-              <div className="relative mt-6 flex items-center gap-4">
+              <div className="relative z-10 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-zinc-800/80 pt-5">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="group/cta inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary-white transition-colors duration-200 hover:text-secondary-yellow"
+                >
+                  <span>{t.projectCard.seeMore}</span>
+                  <ArrowRightIcon className="h-4 w-4 text-secondary-yellow transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                </Link>
                 {project.github && (
                   <Link
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors duration-300 hover:text-secondary-yellow"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-primary-lightgrey transition-colors duration-200 hover:text-secondary-yellow"
                   >
                     <GithubLogoIcon className="h-4 w-4" />
                     {t.featuredProjects.code}
@@ -98,7 +128,7 @@ const FeaturedProjects = ({ initialProjects }: FeaturedProjectsProps) => {
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors duration-300 hover:text-secondary-yellow"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-primary-lightgrey transition-colors duration-200 hover:text-secondary-yellow"
                   >
                     <ArrowUpRightIcon className="h-4 w-4" />
                     {t.featuredProjects.liveDemo}

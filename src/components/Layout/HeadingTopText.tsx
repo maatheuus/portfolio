@@ -32,7 +32,7 @@ export default function HeadingTopText({
         {title}
       </Heading>
       {description && (
-        <Text className="mx-auto max-w-2xl text-base text-primary-grey md:text-lg">
+        <Text className="mx-auto max-w-2xl text-base text-primary-lightgrey md:text-lg">
           {description}
         </Text>
       )}

@@ -6,15 +6,9 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
+  --background: #110b11;
+  --foreground: #eef4ed;
 }
 
 body {
@@ -42,7 +36,7 @@ body {
   }
 
   .tags {
-    @apply cursor-text rounded-full bg-yellow-900/50 hover:bg-yellow-800/80 px-3 py-1 text-sm font-medium text-yellow-300 transition-colors duration-200;
+    @apply cursor-default rounded-full bg-yellow-900/50 hover:bg-yellow-800/80 px-3 py-1 text-sm font-medium text-yellow-300 transition-colors duration-200;
   }
 }
 

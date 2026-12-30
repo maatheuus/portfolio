@@ -79,7 +79,14 @@ const ProjectCard = ({
             <span>{project.year}</span>
           </div>
           <div className="mb-3 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <h3 className="text-3xl font-bold">{project.title}</h3>
+            <h3 className="text-3xl font-bold text-primary-white">
+              <Link
+                href={`/projects/${project.slug}`}
+                className="transition-colors duration-200 hover:text-secondary-yellow"
+              >
+                {project.title}
+              </Link>
+            </h3>
             {project.status && (
               <ProjectBadge status={project.status as ProjectStatus} />
             )}
