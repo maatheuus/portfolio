@@ -19,6 +19,45 @@ export interface ProjectSeedData {
 
 export const projectsSeedData: ProjectSeedData[] = [
   {
+    slug: 'arcana-docs',
+    category: 'Front-End',
+    status: 'completed',
+    featured: true,
+    title: 'Arcana Docs • Editorial Interface, 3D Motion & Reading Typography',
+    tagline:
+      'Tactile 3D motion, an editorial visual system, and typography grounded in reading neuroscience.',
+    role: 'Frontend Engineer',
+    year: '2026',
+    shortChallenge:
+      'Most interactive web apps either default to generic rounded-card dashboards or overuse motion at the expense of readability. I wanted to build an editorial interface where tactile 3D interactions and long-form reading comfort actually reinforce each other.',
+    shortSolution:
+      'Astro 5 SSG with React 19 islands, TypeScript, Tailwind CSS v4, and Motion. It combines drag-to-spin 3D card physics, a DOM-measured light/dark theme transition, an anti-template hairline layout, and self-hosted fonts chosen from reading-neuroscience research.',
+    challenge:
+      'Interactive web projects usually pull in two opposite directions: either they look like every generic SaaS dashboard with nested rounded cards and heavy drop shadows, or they pack in flashy animations that hurt legibility, block touch scrolling, and feel exhausting to read on screen.\n\nI wanted to build a reading-heavy reference app that felt like a printed annual come to life. That meant treating motion as physical feedback rather than decoration, stripping the UI back to typographic hierarchy and hairline rules, and choosing every font, line length, and color polarity based on how the eye actually decodes text on digital displays.',
+    solution:
+      'Arcana Docs is built on Astro 5 (SSG) with React 19 hydrated only inside isolated interactive islands, keeping static pages lightweight while giving complex animations full control.\n\nThe motion system runs on Motion (Framer Motion) combined with CSS 3D transforms and the View Transitions API. A reusable FlippableCard3D component tracks pointer movement 1:1 during a drag, computes flick velocity for momentum, settles with spring physics onto the nearest 180° face, shifts a dynamic radial light sheen across the surface, and uses touch-pan-y gesture disambiguation so vertical scrolling never locks up on mobile. Switching between light and dark mode triggers a choreographed transition that measures a live card’s DOM coordinates and CSS matrix rotation (getBoundingClientRect + atan2), lifts it straight out of the layout, and flips it in 3D from Sun to Moon while swapping the underlying theme. Every animation respects prefers-reduced-motion via useReducedMotion().\n\nVisually, the interface follows a strict editorial system: 0px corners, 1px/2px rules instead of nested boxes, no decorative pill clouds, and two low-glare palettes calibrated for long sessions — cotton paper (#F6F3EB) in light mode and mineral slate (#171F1F) in dark mode, avoiding pure black or pure white.\n\nTypography was researched and documented around reading neuroscience and cognitive load: Atkinson Hyperlegible Next Variable (Braille Institute) drives body text and UI to minimize visual crowding and disambiguate similar glyphs (I/l/1, O/0, b/d/p/q); Newsreader Variable with an active optical-size axis (opsz) is reserved strictly for H1 headings and quotes so thin hairlines never wash out in dark mode; and Atkinson Hyperlegible Mono handles tabular numeric data with a native dotted zero. Long-form copy is held to a 66ch measure, dark mode widens line-height and adds subtle tracking to counter halation, and all font subsets are self-hosted via @fontsource for zero layout shift. The app also ships as an installable offline PWA with a build-versioned Service Worker.',
+    features: [
+      'Drag-to-spin 3D card physics with 1:1 pointer tracking, flick inertia, dynamic sheen, and 180° spring settle',
+      'Choreographed light/dark theme transition reading live DOM coordinates and CSS matrix rotation',
+      'Interactive fan/pile deck choreography, Astro View Transitions, and full prefers-reduced-motion support',
+      'Editorial design system built on 1px/2px rules, 0px geometry, and low-glare cotton-paper / mineral-slate palettes',
+      'Reading-neuroscience typography stack (Atkinson Hyperlegible Next/Mono + Newsreader Variable, 100% self-hosted)',
+      '66ch reading measure and dark-mode line-height/tracking calibration to reduce halation',
+      'Astro 5 Islands architecture with React 19, TypeScript strict, Tailwind CSS v4, and installable offline PWA',
+    ],
+    tags: [
+      'Astro 5',
+      'React 19',
+      'TypeScript',
+      'Motion',
+      'Tailwind CSS v4',
+      'View Transitions',
+      'PWA',
+    ],
+    live: 'https://arcana-docs.vercel.app',
+    github: 'https://github.com/maatheuus/arcana-docs',
+  },
+  {
     slug: 'vegcom',
     category: 'Full-Stack',
     status: 'completed',

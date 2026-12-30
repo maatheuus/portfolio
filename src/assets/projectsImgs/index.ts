@@ -1,3 +1,10 @@
+// arcana docs
+import arcanaDocsImg1 from './arcana-docs/img-1.png';
+import arcanaDocsImg2 from './arcana-docs/img-2.png';
+import arcanaDocsImg3 from './arcana-docs/img-3.png';
+import arcanaDocsImg4 from './arcana-docs/img-4.png';
+export { arcanaDocsImg1, arcanaDocsImg2, arcanaDocsImg3, arcanaDocsImg4 };
+
 // meeting transcriber
 import meetingTranscriberImg1 from './meeting-transcriber/img-1.png';
 import meetingTranscriberImg2 from './meeting-transcriber/img-2.png';

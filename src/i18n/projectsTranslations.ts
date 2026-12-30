@@ -3,6 +3,7 @@ export const projectsPt: Record<
   {
     title: string;
     tagline: string;
+    role?: string;
     shortChallenge: string;
     shortSolution: string;
     challenge: string;
@@ -10,6 +11,29 @@ export const projectsPt: Record<
     features: string[];
   }
 > = {
+  'arcana-docs': {
+    title: 'Arcana Docs • Interface Editorial, Motion 3D e Tipografia de Leitura',
+    tagline:
+      'Motion 3D tátil, sistema visual editorial e tipografia fundamentada em neurociência da leitura.',
+    role: 'Engenheiro Front-End',
+    shortChallenge:
+      'A maioria das aplicações web interativas cai em dois extremos: ou vira um dashboard genérico de cards arredondados, ou abusa de animações que sacrificam legibilidade. Eu queria construir uma interface editorial em que interação 3D tátil e conforto de leitura longa se reforçassem.',
+    shortSolution:
+      'Astro 5 SSG com ilhas React 19, TypeScript, Tailwind CSS v4 e Motion. Reúne física 3D arrastável com inércia, transição de tema claro/escuro medida direto no DOM, layout autoral em réguas e fontes locais escolhidas com base em neurociência da leitura.',
+    challenge:
+      'Projetos web interativos costumam puxar para dois lados opostos: ou ficam com cara de template genérico cheio de caixas arredondadas e sombras pesadas, ou carregam animações chamativas que atrapalham a leitura, travam o scroll no toque e cansam a vista em poucos minutos.\n\nEu queria construir uma aplicação de consulta densa em texto que tivesse a presença de um anuário impresso em movimento. Isso exigiu tratar animação como feedback físico — não enfeite —, reduzir a interface a hierarquia tipográfica e réguas de 1px/2px, e escolher cada fonte, largura de linha e polaridade de cor pensando em como o olho realmente decodifica texto em tela.',
+    solution:
+      'O Arcana Docs roda em Astro 5 (SSG) com React 19 hidratado apenas em ilhas interativas isoladas, mantendo as páginas estáticas leves enquanto dá controle total às animações mais complexas.\n\nO sistema de motion combina Motion (Framer Motion), transformações CSS 3D e a View Transitions API. Um componente reutilizável FlippableCard3D acompanha o ponteiro em 1:1 ao segurar e arrastar, calcula a velocidade do gesto para aplicar inércia, encaixa com física de mola no múltiplo de 180° mais próximo, desloca um reflexo especular dinâmico sobre a superfície e desambigua gestos com touch-pan-y para nunca bloquear o scroll vertical no celular. Ao alternar entre modo claro e escuro, uma transição coreografada lê as coordenadas reais da carta no DOM e seu ângulo na matriz CSS (getBoundingClientRect + atan2), levanta o elemento direto do layout e executa um flip 3D de Sol para Lua sincronizado com a troca de tema. Todas as animações respeitam prefers-reduced-motion via useReducedMotion().\n\nNo visual, a interface segue um sistema editorial rígido: cantos retos (0px), réguas de 1px e 2px no lugar de caixas aninhadas, zero pílulas decorativas e duas paletas de baixo cansaço visual — Papel Algodão (#F6F3EB) no claro e Ardósia Mineral (#171F1F) no escuro, sem branco nem preto puros.\n\nA tipografia foi pesquisada e documentada com foco em neurociência da leitura e carga cognitiva: Atkinson Hyperlegible Next Variable (Braille Institute) conduz corpo e UI para reduzir crowding visual e diferenciar glifos ambíguos (I/l/1, O/0, b/d/p/q); Newsreader Variable com eixo óptico ativo (opsz) fica restrita a títulos H1 e citações, evitando hastes finas que sofrem halation no modo escuro; e Atkinson Hyperlegible Mono cuida de dados numéricos tabulares com zero pontilhado nativo. Os textos longos ficam travados em medida de 66ch, o modo escuro abre o line-height e aplica leve tracking para compensar a halação, e todos os subsets de fonte são servidos localmente via @fontsource sem CLS. O app também é entregue como PWA instalável offline com Service Worker versionado por build.',
+    features: [
+      'Física 3D arrastável com rastreamento 1:1 de ponteiro, inércia de gesto, reflexo dinâmico e snap em 180° por mola',
+      'Transição coreografada claro/escuro lendo coordenadas reais no DOM e rotação da matriz CSS',
+      'Coreografia interativa de baralho em leque/pilha, Astro View Transitions e respeito a prefers-reduced-motion',
+      'Sistema visual editorial baseado em réguas 1px/2px, geometria 0px e paletas Papel Algodão / Ardósia Mineral',
+      'Stack tipográfica guiada por neurociência da leitura (Atkinson Hyperlegible Next/Mono + Newsreader Variable locais)',
+      'Medida de leitura em 66ch e calibração de entrelinha/tracking no modo escuro contra halação',
+      'Arquitetura de Ilhas em Astro 5 com React 19, TypeScript strict, Tailwind CSS v4 e PWA instalável offline',
+    ],
+  },
   vegcom: {
     title: 'Vegcom • Plataforma de Receitas Veganas e Vegetarianas',
     tagline:

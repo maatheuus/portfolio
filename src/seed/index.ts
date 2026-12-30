@@ -258,6 +258,7 @@ async function seed() {
   // 4. Seed Projects
   console.log('\n🚀 Seeding projects...');
   const projectFolderMap: Record<string, string> = {
+    'arcana-docs': 'src/assets/projectsImgs/arcana-docs',
     vegcom: 'src/assets/projectsImgs/vegcom',
     'meeting-transcriber': 'src/assets/projectsImgs/meeting-transcriber',
     'movie-life': 'src/assets/projectsImgs/movie-life',
@@ -318,7 +319,11 @@ async function seed() {
           slug: proj.slug,
           category: proj.category,
           status: proj.status as 'completed' | 'in-progress' | 'outdated',
-          role: 'Desenvolvedor Full-Stack',
+          role:
+            projectsPt[proj.slug]?.role ||
+            (proj.category === 'Front-End'
+              ? 'Engenheiro Front-End'
+              : 'Desenvolvedor Full-Stack'),
           year: proj.year,
           tagline: ptData.tagline,
           shortChallenge: ptData.shortChallenge,
