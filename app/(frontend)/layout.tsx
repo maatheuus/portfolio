@@ -110,7 +110,7 @@ export default async function RootLayout({
   return (
     <ViewTransitions>
       <html lang="en" suppressHydrationWarning>
-        <body className="bg-primary-black font-alice">
+        <body className="bg-primary-black font-alice text-primary-white">
           <LivePreviewListener />
           <LanguageProvider cms={cms}>
             <Loader />
