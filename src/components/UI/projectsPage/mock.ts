@@ -62,7 +62,6 @@ export const allProjects = [
       'PWA',
     ],
     live: 'https://arcana-docs.vercel.app',
-    github: 'https://github.com/maatheuus/arcana-docs',
   },
   {
     slug: 'vegcom',
